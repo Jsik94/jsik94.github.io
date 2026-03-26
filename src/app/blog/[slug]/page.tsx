@@ -8,6 +8,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { Badge } from "@/components/ui/badge";
+import { Giscus } from "@/components/giscus";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -71,6 +72,9 @@ export default async function PostPage({ params }: Props) {
           }}
         />
       </div>
+
+      {/* 댓글 */}
+      <Giscus />
 
       {/* 이전/다음 글 */}
       <div className="border-t pt-8 grid grid-cols-2 gap-4">
